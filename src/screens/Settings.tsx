@@ -9,7 +9,7 @@ import {
 const MIN = 1
 const MAX = 30
 
-export function Settings({ onPlacement }: { onPlacement: () => void }) {
+export function Settings({ onPlacement, onBack }: { onPlacement: () => void; onBack?: () => void }) {
   const player = useLiveQuery(() => db.player.get(1))
   const customCount = useLiveQuery(() => db.words.filter((w) => !!w.custom).count(), [], 0)
   const n = player?.newPerDay ?? 5
@@ -18,9 +18,12 @@ export function Settings({ onPlacement }: { onPlacement: () => void }) {
 
   return (
     <div className="min-h-full px-5 py-6 max-w-md mx-auto flex flex-col gap-5 pb-28">
-      <header>
+      <header className="flex items-start gap-3">
+        {onBack && <button className="btn btn-paper px-3" onClick={onBack} aria-label="На главную">←</button>}
+        <div>
         <p className="text-xs uppercase tracking-[0.3em] opacity-60">Снаряжение</p>
         <h1 className="font-display font-black text-3xl leading-none mt-1">Настройки</h1>
+        </div>
       </header>
 
       <section className="ink-box rounded-2xl bg-card p-5 flex flex-col gap-3">

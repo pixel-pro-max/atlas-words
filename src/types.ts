@@ -26,6 +26,8 @@ export interface Progress {
   lastAnswerAt?: number
   /** Отмечено «Уже знаю» */
   known?: boolean
+  /** Сколько раз слово использовано в дневнике */
+  written?: number
 }
 
 export interface Island {
@@ -47,4 +49,38 @@ export interface Player {
 export interface FoundIdiom {
   idiomId: number
   foundAt: number
+}
+
+export interface JournalEntry {
+  id?: number
+  createdAt: number
+  prompt: string
+  text: string
+  /** Слова задания */
+  wordIds: number[]
+  /** Какие из них реально встретились в тексте */
+  usedWordIds: number[]
+  /** Урок грамматики, правило которого применено в тексте */
+  grammarLessonId?: number | null
+  xp: number
+}
+
+export interface GrammarProgress {
+  lessonId: number
+  /** Лучший результат: 1–3 звезды */
+  stars: number
+  /** Ступень повторения правила */
+  step: number
+  dueAt: number
+  completions: number
+  lastAt: number
+}
+
+export interface DayLog {
+  /** Учебный день, YYYY-MM-DD */
+  day: string
+  /** Ответов на карточки за день */
+  answers: number
+  grammarSessions: number
+  chestClaimed: boolean
 }

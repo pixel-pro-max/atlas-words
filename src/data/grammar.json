@@ -1,0 +1,276 @@
+[
+  {
+    "id": 1,
+    "title": "to be: am / is / are",
+    "short": "Я есть, он есть, мы есть",
+    "theory": [
+      "В русском мы говорим «Я голоден», а в английском обязательно нужен глагол-связка: I am hungry.",
+      "I → am. He, she, it и любой один предмет → is. We, you, they и много предметов → are.",
+      "Отрицание: добавь not — I am not ready. Вопрос: глагол выходит вперёд — Are you ready?"
+    ],
+    "examples": [
+      { "en": "I am hungry.", "ru": "Я голоден." },
+      { "en": "The soup is hot.", "ru": "Суп горячий." },
+      { "en": "We are not ready.", "ru": "Мы не готовы." },
+      { "en": "Is she at home?", "ru": "Она дома?" }
+    ],
+    "detect": "\\b(am|is|are|i'm|he's|she's|it's|we're|they're|you're)\\b",
+    "exercises": [
+      { "type": "choice", "q": "I ___ hungry.", "ru": "Я голоден.", "options": ["am", "is", "are"], "answer": "am", "why": "С I всегда am." },
+      { "type": "choice", "q": "The coffee ___ hot.", "ru": "Кофе горячий.", "options": ["is", "are", "am"], "answer": "is", "why": "The coffee — это «оно» (it), значит is." },
+      { "type": "choice", "q": "My neighbours ___ quiet.", "ru": "Мои соседи тихие.", "options": ["are", "is"], "answer": "are", "why": "Соседей много — это they, значит are." },
+      { "type": "type", "q": "She ___ at the office.", "ru": "Она в офисе.", "answer": ["is"], "why": "She → is." },
+      { "type": "type", "q": "We ___ not ready.", "ru": "Мы не готовы.", "answer": ["are"], "why": "We → are, а not ставим после него." },
+      { "type": "choice", "q": "___ you free tonight?", "ru": "Ты свободен вечером?", "options": ["Are", "Is", "Am"], "answer": "Are", "why": "В вопросе глагол to be выходит вперёд: Are you…?" },
+      { "type": "order", "answer": "The fridge is empty.", "ru": "Холодильник пустой.", "why": "Кто/что → глагол → описание: The fridge is empty." },
+      { "type": "type", "q": "It ___ a big city.", "ru": "Это большой город.", "answer": ["is"], "why": "It → is." },
+      { "type": "order", "answer": "Are you ready?", "ru": "Ты готов?", "why": "Вопрос: Are + you + ready." }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "a / an",
+    "short": "Один какой-то предмет",
+    "theory": [
+      "Когда говоришь об одном предмете впервые, перед ним ставь a или an — примерно как «какой-то, один».",
+      "a — перед согласным звуком: a car, a new phone. an — перед гласным звуком: an apple, an idea.",
+      "Важен звук, а не буква: an hour (h не читается), a university (звучит «ю»).",
+      "С неисчисляемым (water, milk, money) a/an не ставят: I want water."
+    ],
+    "examples": [
+      { "en": "I eat an apple every day.", "ru": "Я каждый день ем яблоко." },
+      { "en": "She has a new phone.", "ru": "У неё новый телефон." },
+      { "en": "It's an important meeting.", "ru": "Это важная встреча." }
+    ],
+    "detect": "\\b(a|an)\\s+[a-z]+",
+    "exercises": [
+      { "type": "choice", "q": "I eat ___ apple every day.", "ru": "Я каждый день ем яблоко.", "options": ["a", "an"], "answer": "an", "why": "apple начинается с гласного звука → an." },
+      { "type": "choice", "q": "She has ___ new phone.", "ru": "У неё новый телефон.", "options": ["a", "an"], "answer": "a", "why": "new начинается с согласного → a. Смотрим на первое слово после артикля." },
+      { "type": "choice", "q": "It's ___ important meeting.", "ru": "Это важная встреча.", "options": ["an", "a"], "answer": "an", "why": "important начинается с гласного → an." },
+      { "type": "choice", "q": "We need ___ plan.", "ru": "Нам нужен план.", "options": ["a", "an"], "answer": "a", "why": "plan — согласный звук → a." },
+      { "type": "type", "q": "He is ___ driver.", "ru": "Он водитель.", "answer": ["a"], "why": "Профессию называют с a: He is a driver." },
+      { "type": "type", "q": "Give me ___ egg, please.", "ru": "Дай мне яйцо, пожалуйста.", "answer": ["an"], "why": "egg — гласный звук → an." },
+      { "type": "choice", "q": "This is ___ easy task.", "ru": "Это лёгкая задача.", "options": ["an", "a"], "answer": "an", "why": "easy — гласный звук → an." },
+      { "type": "choice", "q": "I'll be back in ___ hour.", "ru": "Я вернусь через час.", "options": ["an", "a"], "answer": "an", "why": "В hour буква h не читается, слово звучит с гласного → an." },
+      { "type": "choice", "q": "I want ___ water.", "ru": "Я хочу воды.", "options": ["—", "a"], "answer": "—", "why": "Вода неисчисляемая — a не ставим: I want water." }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Present Simple: он делает",
+    "short": "Привычки и факты, he/she/it + s",
+    "theory": [
+      "Present Simple — то, что бывает обычно: привычки, расписание, факты. I work, they live.",
+      "Главная ловушка: с he, she, it к глаголу добавляем -s. She works. My boss drinks coffee.",
+      "-es после s, sh, ch, x, o: watches, goes. Согласная + y → ies: study → studies. have → has."
+    ],
+    "examples": [
+      { "en": "I work in an office.", "ru": "Я работаю в офисе." },
+      { "en": "She works in a bank.", "ru": "Она работает в банке." },
+      { "en": "He goes to work by bus.", "ru": "Он ездит на работу на автобусе." },
+      { "en": "It has two rooms.", "ru": "В нём две комнаты." }
+    ],
+    "detect": "\\b(he|she|it)\\s+(?!is\\b|was\\b)[a-z]+s\\b",
+    "exercises": [
+      { "type": "choice", "q": "He ___ coffee every morning.", "ru": "Он пьёт кофе каждое утро.", "options": ["drinks", "drink"], "answer": "drinks", "why": "He → глагол с -s." },
+      { "type": "choice", "q": "They ___ in a small village.", "ru": "Они живут в маленькой деревне.", "options": ["live", "lives"], "answer": "live", "why": "They — без -s. Окончание -s только у he/she/it." },
+      { "type": "type", "q": "She ___ (work) in a big company.", "ru": "Она работает в большой компании.", "answer": ["works"], "why": "She + work + s = works." },
+      { "type": "type", "q": "My boss ___ (go) to the office by bus.", "ru": "Мой начальник ездит в офис на автобусе.", "answer": ["goes"], "why": "My boss = he. После o добавляем -es: goes." },
+      { "type": "type", "q": "The shop ___ (close) at nine.", "ru": "Магазин закрывается в девять.", "answer": ["closes"], "why": "The shop = it → closes." },
+      { "type": "choice", "q": "I ___ eggs for breakfast.", "ru": "Я ем яйца на завтрак.", "options": ["eat", "eats"], "answer": "eat", "why": "I — без -s." },
+      { "type": "type", "q": "He ___ (have) two cars.", "ru": "У него две машины.", "answer": ["has"], "why": "have с he/she/it превращается в has." },
+      { "type": "order", "answer": "She cooks every day.", "alt": ["Every day she cooks."], "ru": "Она готовит каждый день.", "why": "She + cooks (с -s) + every day." },
+      { "type": "type", "q": "My sister ___ (study) English.", "ru": "Моя сестра учит английский.", "answer": ["studies"], "why": "Согласная + y → ies: studies." }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "don't / doesn't, do / does",
+    "short": "Отрицания и вопросы",
+    "theory": [
+      "Чтобы сказать «не», в Present Simple нужен помощник: I don't like fish. She doesn't like fish.",
+      "После doesn't глагол без -s! Окончание уже «съел» помощник: She doesn't live here (не lives).",
+      "Вопрос: помощник выходит вперёд — Do you like tea? Does he work today?"
+    ],
+    "examples": [
+      { "en": "I don't eat meat.", "ru": "Я не ем мясо." },
+      { "en": "He doesn't drive.", "ru": "Он не водит машину." },
+      { "en": "Do you like coffee?", "ru": "Ты любишь кофе?" },
+      { "en": "Where does she live?", "ru": "Где она живёт?" }
+    ],
+    "detect": "\\b(don't|doesn't|do not|does not)\\b|(^|[.!?]\\s*)(do|does)\\s",
+    "exercises": [
+      { "type": "choice", "q": "I ___ eat meat.", "ru": "Я не ем мясо.", "options": ["don't", "doesn't"], "answer": "don't", "why": "I → don't." },
+      { "type": "choice", "q": "She ___ drink coffee.", "ru": "Она не пьёт кофе.", "options": ["doesn't", "don't"], "answer": "doesn't", "why": "She → doesn't." },
+      { "type": "choice", "q": "He doesn't ___ in the city.", "ru": "Он не живёт в городе.", "options": ["live", "lives"], "answer": "live", "why": "После doesn't — глагол без -s." },
+      { "type": "choice", "q": "___ you like fish?", "ru": "Ты любишь рыбу?", "options": ["Do", "Does"], "answer": "Do", "why": "You → Do." },
+      { "type": "choice", "q": "___ your sister drive?", "ru": "Твоя сестра водит машину?", "options": ["Does", "Do"], "answer": "Does", "why": "Your sister = she → Does." },
+      { "type": "type", "q": "We ___ have a car.", "ru": "У нас нет машины.", "answer": ["don't", "do not"], "why": "We → don't." },
+      { "type": "type", "q": "___ he work on Sundays?", "ru": "Он работает по воскресеньям?", "answer": ["does"], "why": "He → Does в начале вопроса." },
+      { "type": "order", "answer": "Where does she live?", "ru": "Где она живёт?", "why": "Вопросительное слово + does + she + live (без -s)." },
+      { "type": "type", "q": "It ___ work. It's broken.", "ru": "Он не работает. Он сломан.", "answer": ["doesn't", "does not"], "why": "It → doesn't." }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Много предметов: -s, -es, -ies",
+    "short": "Множественное число",
+    "theory": [
+      "Обычно просто добавляем -s: car → cars, idea → ideas.",
+      "После s, sh, ch, x → -es: bus → buses, box → boxes, dish → dishes.",
+      "Согласная + y → -ies: city → cities. Многие слова на -f/-fe → -ves: knife → knives, shelf → shelves.",
+      "Особые слова надо запомнить: man → men, woman → women, child → children, person → people, foot → feet."
+    ],
+    "examples": [
+      { "en": "two cars", "ru": "две машины" },
+      { "en": "three boxes", "ru": "три коробки" },
+      { "en": "many cities", "ru": "много городов" },
+      { "en": "five people", "ru": "пять человек" }
+    ],
+    "detect": null,
+    "exercises": [
+      { "type": "type", "q": "one car — two ___", "ru": "одна машина — две машины", "answer": ["cars"], "why": "Обычное слово → +s." },
+      { "type": "type", "q": "one box — three ___", "ru": "одна коробка — три коробки", "answer": ["boxes"], "why": "После x → -es." },
+      { "type": "type", "q": "one city — many ___", "ru": "один город — много городов", "answer": ["cities"], "why": "Согласная + y → ies." },
+      { "type": "type", "q": "one knife — two ___", "ru": "один нож — два ножа", "answer": ["knives"], "why": "-fe → -ves." },
+      { "type": "type", "q": "one child — three ___", "ru": "один ребёнок — трое детей", "answer": ["children"], "why": "Особое слово: child → children." },
+      { "type": "choice", "q": "There are five ___ in the room.", "ru": "В комнате пять человек.", "options": ["people", "peoples"], "answer": "people", "why": "person → people, и -s к нему не добавляют." },
+      { "type": "type", "q": "one bus — two ___", "ru": "один автобус — два автобуса", "answer": ["buses"], "why": "После s → -es." },
+      { "type": "choice", "q": "Wash these ___, please.", "ru": "Помой эти тарелки, пожалуйста.", "options": ["dishes", "dishs"], "answer": "dishes", "why": "После sh → -es." },
+      { "type": "type", "q": "one shelf — two ___", "ru": "одна полка — две полки", "answer": ["shelves"], "why": "-f → -ves." }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "There is / There are",
+    "short": "Где что находится",
+    "theory": [
+      "Чтобы сказать «есть, находится», англичане начинают с there: There is a clock on the wall — На стене (есть) часы.",
+      "There is — один предмет или неисчисляемое (milk, water). There are — много предметов.",
+      "Вопрос: Is there…? Are there…? Отрицание: There isn't / There aren't."
+    ],
+    "examples": [
+      { "en": "There is a bank near here.", "ru": "Рядом есть банк." },
+      { "en": "There are two chairs in the kitchen.", "ru": "На кухне два стула." },
+      { "en": "Is there any milk?", "ru": "Есть молоко?" }
+    ],
+    "detect": "\\bthere\\s+(is|are|isn't|aren't|was|were)\\b|\\b(is|are)\\s+there\\b",
+    "exercises": [
+      { "type": "choice", "q": "There ___ a clock on the wall.", "ru": "На стене часы.", "options": ["is", "are"], "answer": "is", "why": "Один предмет → is." },
+      { "type": "choice", "q": "There ___ two chairs in the kitchen.", "ru": "На кухне два стула.", "options": ["are", "is"], "answer": "are", "why": "Два стула → are." },
+      { "type": "choice", "q": "___ there a bank near here?", "ru": "Рядом есть банк?", "options": ["Is", "Are"], "answer": "Is", "why": "Вопрос про один банк → Is there." },
+      { "type": "type", "q": "There ___ some milk in the fridge.", "ru": "В холодильнике есть молоко.", "answer": ["is", "'s"], "why": "milk неисчисляемое → is." },
+      { "type": "type", "q": "There ___ many cars on the road.", "ru": "На дороге много машин.", "answer": ["are"], "why": "Много машин → are." },
+      { "type": "choice", "q": "There ___ no water.", "ru": "Воды нет.", "options": ["is", "are"], "answer": "is", "why": "water неисчисляемое → is." },
+      { "type": "order", "answer": "There is a garden.", "ru": "Там есть сад.", "why": "There + is + a + предмет." },
+      { "type": "type", "q": "___ there any problems?", "ru": "Есть какие-то проблемы?", "answer": ["are"], "why": "problems — много → Are there." },
+      { "type": "choice", "q": "There ___ a lot of people at the station.", "ru": "На вокзале много людей.", "options": ["are", "is"], "answer": "are", "why": "people — это много → are." }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Present Continuous: прямо сейчас",
+    "short": "am / is / are + -ing",
+    "theory": [
+      "Если действие идёт прямо сейчас, нужен am/is/are + глагол с -ing: I am cooking — Я (сейчас) готовлю.",
+      "Подсказки: now, right now, Look!, Listen!",
+      "Как добавить -ing: wait → waiting; немая e убирается: write → writing; короткий глагол удваивает букву: sit → sitting, stop → stopping."
+    ],
+    "examples": [
+      { "en": "I am cooking dinner now.", "ru": "Я сейчас готовлю ужин." },
+      { "en": "Look! It is raining.", "ru": "Смотри! Идёт дождь." },
+      { "en": "What are you doing?", "ru": "Что ты делаешь?" }
+    ],
+    "detect": "\\b(am|is|are|i'm|he's|she's|it's|we're|they're|you're)\\s+[a-z]+ing\\b",
+    "exercises": [
+      { "type": "choice", "q": "Look! It ___ raining.", "ru": "Смотри! Идёт дождь.", "options": ["is", "are"], "answer": "is", "why": "It → is + raining." },
+      { "type": "type", "q": "I am ___ (cook) dinner now.", "ru": "Я сейчас готовлю ужин.", "answer": ["cooking"], "why": "cook + ing." },
+      { "type": "type", "q": "They are ___ (wait) for the bus.", "ru": "Они ждут автобус.", "answer": ["waiting"], "why": "wait + ing." },
+      { "type": "type", "q": "She is ___ (write) a letter.", "ru": "Она пишет письмо.", "answer": ["writing"], "why": "Немая e уходит: write → writing." },
+      { "type": "type", "q": "We are ___ (sit) in the garden.", "ru": "Мы сидим в саду.", "answer": ["sitting"], "why": "Короткий глагол на согласную удваивает её: sitting." },
+      { "type": "choice", "q": "What ___ you doing?", "ru": "Что ты делаешь?", "options": ["are", "is", "do"], "answer": "are", "why": "You → are + doing." },
+      { "type": "choice", "q": "He ___ working right now.", "ru": "Он сейчас работает.", "options": ["is", "does"], "answer": "is", "why": "Сейчас → is + working." },
+      { "type": "order", "answer": "I am drinking tea.", "ru": "Я пью чай.", "why": "I + am + drinking + tea." },
+      { "type": "choice", "q": "Be quiet! The baby ___.", "ru": "Тише! Ребёнок спит.", "options": ["is sleeping", "sleeps"], "answer": "is sleeping", "why": "Спит прямо сейчас → is sleeping." }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Past Simple: вчера",
+    "short": "-ed и неправильные глаголы",
+    "theory": [
+      "Для прошлого (yesterday, last week, two days ago) к обычному глаголу добавляем -ed: work → worked, stop → stopped, study → studied.",
+      "Неправильные глаголы надо запомнить: go → went, eat → ate, buy → bought, see → saw, have → had, make → made, come → came, drink → drank.",
+      "Отрицание и вопрос — с did, а глагол возвращается в базовую форму: I didn't go. Did you see it?"
+    ],
+    "examples": [
+      { "en": "Yesterday I worked late.", "ru": "Вчера я работал допоздна." },
+      { "en": "We went to the sea.", "ru": "Мы ездили на море." },
+      { "en": "I didn't see him.", "ru": "Я его не видел." }
+    ],
+    "detect": "\\b[a-z]{2,}ed\\b|\\b(went|ate|bought|saw|had|made|came|drank|took|got|was|were|did|left|sent|paid|sold|slept|built|drove|flew|woke|sat|met|told|said|found|gave|knew|thought|wrote)\\b",
+    "exercises": [
+      { "type": "type", "q": "Yesterday I ___ (work) late.", "ru": "Вчера я работал допоздна.", "answer": ["worked"], "why": "Обычный глагол → +ed." },
+      { "type": "type", "q": "We ___ (go) to the sea last summer.", "ru": "Прошлым летом мы ездили на море.", "answer": ["went"], "why": "go — неправильный: went." },
+      { "type": "type", "q": "She ___ (buy) a new bag.", "ru": "Она купила новую сумку.", "answer": ["bought"], "why": "buy — неправильный: bought." },
+      { "type": "type", "q": "They ___ (eat) fish for dinner.", "ru": "На ужин они ели рыбу.", "answer": ["ate"], "why": "eat — неправильный: ate." },
+      { "type": "choice", "q": "I didn't ___ him.", "ru": "Я его не видел.", "options": ["see", "saw"], "answer": "see", "why": "После didn't — базовая форма." },
+      { "type": "choice", "q": "___ you call your mother yesterday?", "ru": "Ты вчера звонил маме?", "options": ["Did", "Do"], "answer": "Did", "why": "Вопрос о прошлом → Did." },
+      { "type": "type", "q": "The train ___ (stop) at the bridge.", "ru": "Поезд остановился у моста.", "answer": ["stopped"], "why": "Короткий глагол удваивает согласную: stopped." },
+      { "type": "type", "q": "He ___ (have) a big breakfast.", "ru": "Он плотно позавтракал.", "answer": ["had"], "why": "have → had." },
+      { "type": "order", "answer": "We arrived two days ago.", "tiles": ["We", "arrived", "two days", "ago"], "ru": "Мы приехали два дня назад.", "why": "ago ставится после промежутка: two days ago." }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "can / can't",
+    "short": "Умею, могу, можно",
+    "theory": [
+      "can = могу, умею. После can глагол без to и без -s: She can drive (не can drives, не can to drive).",
+      "can't (cannot) = не могу.",
+      "Вопрос: Can you help me? — Можешь помочь?"
+    ],
+    "examples": [
+      { "en": "I can drive a car.", "ru": "Я умею водить машину." },
+      { "en": "She can't come tonight.", "ru": "Она не может прийти вечером." },
+      { "en": "Can you help me?", "ru": "Можешь мне помочь?" }
+    ],
+    "detect": "\\b(can|can't|cannot|could)\\b",
+    "exercises": [
+      { "type": "choice", "q": "I can ___ a car.", "ru": "Я умею водить машину.", "options": ["drive", "to drive", "drives"], "answer": "drive", "why": "После can — глагол без to и без -s." },
+      { "type": "choice", "q": "She ___ speak French. She never learned it.", "ru": "Она не говорит по-французски. Никогда не учила.", "options": ["can't", "can"], "answer": "can't", "why": "Не учила → не умеет → can't." },
+      { "type": "choice", "q": "___ you help me?", "ru": "Можешь мне помочь?", "options": ["Can", "Are"], "answer": "Can", "why": "Просьба: Can you…?" },
+      { "type": "type", "q": "He can ___ (cook) very well.", "ru": "Он очень хорошо готовит.", "answer": ["cook"], "why": "После can — базовая форма, без -s." },
+      { "type": "order", "answer": "We can sit here.", "ru": "Мы можем сесть здесь.", "why": "We + can + sit + here." },
+      { "type": "choice", "q": "Birds ___ fly.", "ru": "Птицы умеют летать.", "options": ["can", "cans"], "answer": "can", "why": "can не меняется: I can, he can, birds can." },
+      { "type": "type", "q": "Sorry, I ___ come tonight. I'm busy.", "ru": "Прости, я не могу прийти вечером. Я занят.", "answer": ["can't", "cannot", "can not"], "why": "Не могу → can't." },
+      { "type": "choice", "q": "Can she ___ English?", "ru": "Она говорит по-английски?", "options": ["speak", "speaks"], "answer": "speak", "why": "После can — без -s, даже с she." }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Будущее: will",
+    "short": "Сделаю, будет",
+    "theory": [
+      "will + глагол = будущее: I will call you tomorrow. Часто сокращают: I'll, she'll.",
+      "won't = will not: It won't be easy.",
+      "will подходит для обещаний, прогнозов и решений, принятых прямо сейчас: OK, I'll help you."
+    ],
+    "examples": [
+      { "en": "I will call you tomorrow.", "ru": "Я позвоню тебе завтра." },
+      { "en": "It will be cold.", "ru": "Будет холодно." },
+      { "en": "She won't come.", "ru": "Она не придёт." }
+    ],
+    "detect": "\\b(will|won't|i'll|you'll|he'll|she'll|we'll|they'll|it'll)\\b",
+    "exercises": [
+      { "type": "choice", "q": "I ___ call you tomorrow.", "ru": "Я позвоню тебе завтра.", "options": ["will", "am"], "answer": "will", "why": "Будущее → will + глагол." },
+      { "type": "choice", "q": "It ___ be cold tomorrow.", "ru": "Завтра будет холодно.", "options": ["will", "is"], "answer": "will", "why": "Прогноз на завтра → will be." },
+      { "type": "type", "q": "She ___ come. She is ill.", "ru": "Она не придёт. Она болеет.", "answer": ["won't", "will not"], "why": "Не придёт → won't (will not)." },
+      { "type": "choice", "q": "Will you ___ me?", "ru": "Ты мне поможешь?", "options": ["help", "helps", "to help"], "answer": "help", "why": "После will — базовая форма." },
+      { "type": "order", "answer": "We will start tomorrow.", "alt": ["Tomorrow we will start."], "ru": "Мы начнём завтра.", "why": "We + will + start + tomorrow." },
+      { "type": "type", "q": "Don't worry, I ___ help you.", "ru": "Не волнуйся, я тебе помогу.", "answer": ["will", "'ll"], "why": "Обещание → will." },
+      { "type": "choice", "q": "I think the price ___ go up.", "ru": "Думаю, цена вырастет.", "options": ["will", "wills"], "answer": "will", "why": "will не меняется и не получает -s." },
+      { "type": "type", "q": "They ___ arrive at six.", "ru": "Они приедут в шесть.", "answer": ["will"], "why": "Будущее → will." }
+    ]
+  }
+]

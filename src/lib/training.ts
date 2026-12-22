@@ -1,6 +1,7 @@
 import { db as defaultDb, type AtlasDB } from '../db'
 import type { Progress, Word } from '../types'
 import { addXp } from './player'
+import { updateDay } from './day'
 import { applyAnswer, dayStart, markKnownProgress, modeForStep, newProgress, type CardMode } from './srs'
 
 export const XP_PER_CORRECT = 10
@@ -60,11 +61,12 @@ export async function recordAnswer(
   now = Date.now(),
   xp = XP_PER_CORRECT,
 ): Promise<Progress> {
-  return database.transaction('rw', database.progress, database.player, async () => {
+  return database.transaction('rw', [database.progress, database.player, database.days], async () => {
     const before = (await database.progress.get(wordId)) ?? newProgress(wordId, now)
     const after = applyAnswer(before, correct, now)
     await database.progress.put(after)
     if (correct) await addXp(database, xp)
+    await updateDay(database, now, (d) => ({ answers: d.answers + 1 }))
     return after
   })
 }

@@ -170,7 +170,7 @@ export function Training({ onExit }: { onExit: () => void }) {
 
 export function IdiomFound({ idiom, onClose }: { idiom: Idiom; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-40 bg-ink/40 flex items-center justify-center p-5" role="dialog" aria-label="Редкая находка">
+    <div className="fixed inset-0 z-40 bg-ink/75 flex items-center justify-center p-5" role="dialog" aria-label="Редкая находка">
       <div className="w-full max-w-sm flex flex-col gap-4">
         <p className="pop-in text-center font-display font-black text-2xl text-paper drop-shadow-[2px_2px_0_#17224F]">Редкая находка!</p>
         <IdiomCard idiom={idiom} fresh />

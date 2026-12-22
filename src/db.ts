@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie'
-import type { FoundIdiom, Island, Player, Progress, Word } from './types'
+import type { DayLog, FoundIdiom, GrammarProgress, Island, JournalEntry, Player, Progress, Word } from './types'
 import { builtinDictionary } from './data/dictionary'
 
 export class AtlasDB extends Dexie {
@@ -8,6 +8,9 @@ export class AtlasDB extends Dexie {
   islands!: Table<Island, number>
   player!: Table<Player, number>
   found!: Table<FoundIdiom, number>
+  journal!: Table<JournalEntry, number>
+  grammar!: Table<GrammarProgress, number>
+  days!: Table<DayLog, string>
 
   constructor(name = 'atlas-words') {
     super(name)
@@ -20,6 +23,12 @@ export class AtlasDB extends Dexie {
     // v2: найденные редкие карточки-идиомы
     this.version(2).stores({
       found: 'idiomId, foundAt',
+    })
+    // v3: дневник, грамматика, задания дня
+    this.version(3).stores({
+      journal: '++id, createdAt',
+      grammar: 'lessonId, dueAt',
+      days: 'day',
     })
   }
 }

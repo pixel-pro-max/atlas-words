@@ -1,6 +1,6 @@
 import { db as defaultDb, DEFAULT_PLAYER, type AtlasDB } from '../db'
 import { builtinDictionary } from '../data/dictionary'
-import type { FoundIdiom, Island, PartOfSpeech, Player, Progress, Word } from '../types'
+import type { DayLog, FoundIdiom, GrammarProgress, Island, JournalEntry, PartOfSpeech, Player, Progress, Word } from '../types'
 
 export const CUSTOM_ISLAND: Island = {
   id: 1000,
@@ -118,15 +118,21 @@ export interface Backup {
   customWords: Word[]
   translationFixes: { id: number; ru: string }[]
   found: FoundIdiom[]
+  journal: JournalEntry[]
+  grammar: GrammarProgress[]
+  days: DayLog[]
 }
 
 export async function exportBackup(database: AtlasDB = defaultDb, now = new Date()): Promise<Backup> {
-  const [player, progress, islands, words, found] = await Promise.all([
+  const [player, progress, islands, words, found, journal, grammar, days] = await Promise.all([
     database.player.get(1),
     database.progress.toArray(),
     database.islands.toArray(),
     database.words.toArray(),
     database.found.toArray(),
+    database.journal.toArray(),
+    database.grammar.toArray(),
+    database.days.toArray(),
   ])
   const builtin = new Map(builtinDictionary.words.map((w) => [w.id, w.ru]))
   return {
@@ -139,6 +145,9 @@ export async function exportBackup(database: AtlasDB = defaultDb, now = new Date
     customWords: words.filter((w) => w.custom),
     translationFixes: words.filter((w) => !w.custom && builtin.has(w.id) && builtin.get(w.id) !== w.ru).map((w) => ({ id: w.id, ru: w.ru })),
     found,
+    journal,
+    grammar,
+    days,
   }
 }
 
@@ -167,12 +176,16 @@ export function parseBackup(text: string): Backup {
     customWords: b.customWords ?? [],
     translationFixes: b.translationFixes ?? [],
     found: b.found ?? [],
+    journal: b.journal ?? [],
+    grammar: b.grammar ?? [],
+    days: b.days ?? [],
   } as Backup
 }
 
 /** Заменяет текущий прогресс прогрессом из копии. Словарь остаётся, свои слова и правки переводов возвращаются. */
 export async function restoreBackup(backup: Backup, database: AtlasDB = defaultDb) {
-  await database.transaction('rw', [database.progress, database.player, database.islands, database.words, database.found], async () => {
+  const tables = [database.progress, database.player, database.islands, database.words, database.found, database.journal, database.grammar, database.days]
+  await database.transaction('rw', tables, async () => {
     if (backup.customWords.length && !(await database.islands.get(CUSTOM_ISLAND.id))) await database.islands.put(CUSTOM_ISLAND)
     await database.words.bulkPut(backup.customWords)
     for (const fix of backup.translationFixes) await database.words.update(fix.id, { ru: fix.ru })
@@ -182,6 +195,12 @@ export async function restoreBackup(backup: Backup, database: AtlasDB = defaultD
     for (const i of backup.islands) await database.islands.update(i.id, { unlocked: i.unlocked, bossDefeated: i.bossDefeated })
     await database.found.clear()
     await database.found.bulkPut(backup.found)
+    await database.journal.clear()
+    await database.journal.bulkPut(backup.journal)
+    await database.grammar.clear()
+    await database.grammar.bulkPut(backup.grammar)
+    await database.days.clear()
+    await database.days.bulkPut(backup.days)
   })
 }
 
