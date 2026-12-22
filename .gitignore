@@ -3,3 +3,5 @@ dist
 *.log
 .claude/
 .env*
+.firebase/
+firebase-debug.log
