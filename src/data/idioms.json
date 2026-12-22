@@ -1,0 +1,18 @@
+[
+  { "id": 1, "en": "a piece of cake", "ru": "проще простого", "example": "The test was a piece of cake." },
+  { "id": 2, "en": "break the ice", "ru": "растопить лёд, начать общение", "example": "He told a joke to break the ice." },
+  { "id": 3, "en": "hit the road", "ru": "отправляться в путь", "example": "It's late, let's hit the road." },
+  { "id": 4, "en": "under the weather", "ru": "неважно себя чувствовать", "example": "I'm feeling a bit under the weather today." },
+  { "id": 5, "en": "once in a blue moon", "ru": "очень редко", "example": "We see each other once in a blue moon." },
+  { "id": 6, "en": "cost an arm and a leg", "ru": "стоить целое состояние", "example": "This phone cost an arm and a leg." },
+  { "id": 7, "en": "call it a day", "ru": "закончить на сегодня", "example": "We're tired, let's call it a day." },
+  { "id": 8, "en": "spill the beans", "ru": "проболтаться, выдать секрет", "example": "Who spilled the beans about the party?" },
+  { "id": 9, "en": "on the same page", "ru": "понимать друг друга, быть заодно", "example": "Let's make sure we're on the same page." },
+  { "id": 10, "en": "the last straw", "ru": "последняя капля", "example": "Being late again was the last straw." },
+  { "id": 11, "en": "feel at home", "ru": "чувствовать себя как дома", "example": "Come in and make yourself feel at home." },
+  { "id": 12, "en": "a bug in the code", "ru": "ошибка в программе", "example": "There's a bug in the code somewhere." },
+  { "id": 13, "en": "keep an eye on", "ru": "присматривать за", "example": "Can you keep an eye on my bag?" },
+  { "id": 14, "en": "in hot water", "ru": "в беде, в неприятностях", "example": "He's in hot water with his boss." },
+  { "id": 15, "en": "get the hang of", "ru": "наловчиться, освоить", "example": "You'll get the hang of it soon." },
+  { "id": 16, "en": "food for thought", "ru": "пища для размышлений", "example": "Your idea gave me food for thought." }
+]
